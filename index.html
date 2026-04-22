@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Ramo bonito</title>
+
+<style>
+body {
+    background: linear-gradient(#0f2027, #203a43, #2c5364);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    flex-direction: column;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+/* RAMO */
+.ramo {
+    position: relative;
+    width: 300px;
+    height: 400px;
+}
+
+/* TALLO */
+.tallo {
+    position: absolute;
+    width: 4px;
+    height: 200px;
+    background: linear-gradient(green, darkgreen);
+    bottom: 0;
+    left: 50%;
+    transform-origin: bottom;
+}
+
+/* FLOR (AHORA VA PEGADA ARRIBA DEL TALLO) */
+.flor {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    top: -30px; /* clave: la sube a la punta */
+    left: -18px; /* centra la flor en el tallo */
+}
+
+/* PÉTALOS */
+.petalo {
+    position: absolute;
+    width: 22px;
+    height: 30px;
+    background: radial-gradient(circle, #ff4d4d, #b30000);
+    border-radius: 50%;
+    transform-origin: center;
+}
+
+/* CENTRO */
+.centro {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    background: radial-gradient(circle, yellow, orange);
+    border-radius: 50%;
+    top: 13px;
+    left: 13px;
+}
+
+/* MENSAJE */
+.mensaje {
+    margin-top: 30px;
+    font-size: 20px;
+    text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="ramo">
+
+<script>
+for(let i = 0; i < 24; i++) {
+
+    let rotacion = Math.random()*60 - 30;
+
+    document.write(`
+    <div class="tallo" style="
+        transform: rotate(${rotacion}deg);
+        left:${150 + Math.random()*30 - 15}px;">
+        
+        <div class="flor">
+            <div class="petalo" style="transform: rotate(0deg);"></div>
+            <div class="petalo" style="transform: rotate(60deg);"></div>
+            <div class="petalo" style="transform: rotate(120deg);"></div>
+            <div class="petalo" style="transform: rotate(180deg);"></div>
+            <div class="petalo" style="transform: rotate(240deg);"></div>
+            <div class="petalo" style="transform: rotate(300deg);"></div>
+            <div class="centro"></div>
+        </div>
+
+    </div>
+    `);
+}
+</script>
+
+</div>
+
+<div class="mensaje">
+    Para usted 💐<br><br>
+    Cada flor nace desde su propio tallo,<br>
+    como cada detalle que hare a ustedd…<br>
+  , todo sincero para us Ile.
+</div>
+
+</body>
+</html>
